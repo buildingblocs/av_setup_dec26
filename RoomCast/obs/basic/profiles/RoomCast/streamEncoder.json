@@ -1,0 +1,9 @@
+{
+  "rate_control": "CBR",
+  "bitrate": 6500,
+  "keyint_sec": 1,
+  "bf": 0,
+  "profile": 578,
+  "vaapi_device": "/dev/dri/renderD128",
+  "ffmpeg_opts": "async_depth=1"
+}

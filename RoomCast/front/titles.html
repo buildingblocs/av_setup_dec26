@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>RoomCast · Titles</title>
+<style>
+html,body{margin:0;width:100%;height:100%;background:transparent;overflow:hidden}
+[hidden]{display:none!important}
+#standby,#half{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+</style>
+<body>
+<img id="standby" src="/dec-conf.jpg" hidden>
+<img id="half" src="/halfslide.jpg" hidden>
+<script>
+const el=id=>document.getElementById(id);
+async function poll(){
+ let s={};
+ // Report readiness only once both slides have loaded, so the controller never cuts to a blank title.
+ const ready=['standby','half'].every(id=>el(id).complete&&el(id).naturalWidth>0);
+ try{s=await(await fetch(ready?'/status?slides=2':'/status',{cache:'no-store',signal:AbortSignal.timeout(900)})).json()}catch{}
+ if(typeof s.standby==='boolean'){
+  const half=ready&&s.half===true;
+  el('standby').hidden=!s.standby||half;
+  el('half').hidden=!s.standby||!half;
+ }
+ setTimeout(poll,125);
+}
+poll();
+</script></body></html>

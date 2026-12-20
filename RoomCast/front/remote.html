@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101319">
+<title>RoomCast · Controller</title>
+<link rel="stylesheet" href="/remote.css">
+<script src="/remote.js" defer></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="monitor" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
+ <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 18v4m-4 0h8"/></symbol>
+ <symbol id="network" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="6" rx="1.5"/><rect x="2" y="16" width="6" height="6" rx="1.5"/><rect x="16" y="16" width="6" height="6" rx="1.5"/><path d="M12 8v4M5 16v-4h14v4"/></symbol>
+ <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v12h1"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><path d="M5 12l4 4L19 6" stroke-width="3"/></symbol>
+</svg>
+<header>
+ <div class="brand"><svg aria-hidden="true" viewBox="0 0 36 32"><path d="M3 13v7M10 7v18M17 3v26M24 9v14M31 14v5" stroke-width="4.5"/></svg>RoomCast</div>
+ <div id="status" role="status">Connecting</div>
+ <span id="rec" title="OBS recording file open" hidden>REC</span>
+</header>
+<main>
+ <div id="warning" role="alert" hidden></div>
+ <div class="panels">
+  <section>
+   <h2><svg aria-hidden="true"><use href="#monitor"/></svg>Picture<span id="pictureState"></span></h2>
+   <div class="pictures" id="slides">
+    <button data-mode="auto" disabled>
+     <span class="preview auto"><svg aria-hidden="true" viewBox="0 0 64 40">
+      <path d="M10 15a12 12 0 0 1 12-8h21l-5-5m5 5-5 5M54 25a12 12 0 0 1-12 8H21l5 5m-5-5 5-5"/>
+      <rect x="5" y="20" width="12" height="9" rx="2"/><path d="m48 10 9 5-9 5z"/></svg></span>
+     <span class="caption">Automatic</span>
+    </button>
+    <button data-mode="off" disabled>
+     <span class="preview live"><svg aria-hidden="true" viewBox="0 0 60 40">
+      <path d="M13 11V6h9m16 0h9v5M13 29v5h9m16 0h9v-5"/><path d="M27 14v12l10-6z" fill="currentColor"/></svg></span>
+     <span class="caption">Live only</span>
+    </button>
+    <button data-mode="on" disabled><span class="preview"><img src="/full.jpg" alt=""></span><span class="caption">Full slide</span></button>
+    <button data-mode="half" disabled><span class="preview"><img src="/half.jpg" alt=""></span><span class="caption">Halfslide</span></button>
+   </div>
+  </section>
+  <section>
+   <h2><svg aria-hidden="true"><use href="#mic"/></svg>Voice<span id="micState">USB mic</span></h2>
+   <div class="voices" id="voices"></div>
+   <div class="strength"><label for="amount">Strength</label><input type="range" min="1" max="100" value="65" id="amount" disabled><output id="percent" for="amount">65%</output></div>
+  </section>
+ </div>
+ <section class="connections">
+  <h2><svg aria-hidden="true"><use href="#network"/></svg>Rooms<span id="audio"></span></h2>
+  <div id="rooms"></div>
+  <div class="link"><label for="receiver">Receiver link</label><input readonly id="receiver" aria-label="Receiver link"><button id="copyLink" disabled><svg aria-hidden="true"><use href="#copy"/></svg><span>Copy</span></button></div>
+ </section>
+ <details id="setup" hidden><summary>Session controls</summary><div id="actions"></div></details>
+ <footer>RoomCast <b>·</b> Local network <b>·</b> <span id="address"></span></footer>
+</main>
+<dialog id="confirm">
+ <form method="dialog">
+  <h2 id="question"></h2><p id="explain"></p>
+  <div><button value="cancel" autofocus>Cancel</button><button value="yes" id="yes">Continue</button></div>
+ </form>
+</dialog>
+</body></html>

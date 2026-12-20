@@ -1,0 +1,20 @@
+[Unit]
+Description=RoomCast video relay on the venue LAN (MediaMTX)
+PartOf=graphical-session.target
+Wants=roomcast-receiver.service roomcast-titles.service
+After=pipewire.service pipewire-pulse.service
+StartLimitIntervalSec=60
+StartLimitBurst=6
+
+[Service]
+Type=simple
+RuntimeDirectory=roomcast
+RuntimeDirectoryMode=0700
+UMask=0077
+WorkingDirectory=%h/.local/share/roomcast
+ExecStart=/usr/bin/python3 -u %h/.local/share/roomcast/server.py
+Restart=on-failure
+RestartSec=3
+KillMode=mixed
+TimeoutStopSec=10
+NoNewPrivileges=true

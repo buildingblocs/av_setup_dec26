@@ -1,0 +1,18 @@
+[Unit]
+Description=RoomCast controller on the wired venue LAN
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+WorkingDirectory=%h/.local/share/roomcast
+ExecStart=/usr/bin/python3 -Bu %h/.local/share/roomcast/webcontrol.py
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+UMask=0077
+TasksMax=48
+MemoryMax=128M
+Nice=5
+
+[Install]
+WantedBy=roomcast.service

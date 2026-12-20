@@ -1,0 +1,10 @@
+[Unit]
+Description=Middle room microphone for OBS recording
+PartOf=roomcast-front.service
+After=roomcast-front.service
+ConditionPathExists=%h/.config/roomcast/record-from-middle
+
+[Service]
+ExecStart=/usr/bin/pw-loopback -n roomcast_recording_input -c 2 -l 5.33 -C roomcast_mix -i "stream.capture.sink=true node.dont-fallback=true node.dont-reconnect=false media.name=Middle_Recording audio.position=[ FL FR ]" -o "media.class=Audio/Source node.name=roomcast_middle_mic node.description=Middle_SonoBus priority.session=1 audio.position=[ FL FR ]"
+Restart=on-failure
+RestartSec=2

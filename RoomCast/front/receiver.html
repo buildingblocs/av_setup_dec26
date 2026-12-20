@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>RoomCast · Video</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#000;color:#fff;font:15px system-ui,sans-serif}video{display:block;width:100vw;height:100vh;object-fit:contain;background:#000}
+nav{position:fixed;inset:auto 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:linear-gradient(transparent,#000e 60%);padding:60px 3vw 4vh;transition:opacity .2s}
+button{background:#222b32;border:1px solid #ffffff52;border-radius:9px;font:inherit;color:white;padding:10px 15px;cursor:pointer}
+#state{flex:1;min-width:130px;font-variant-numeric:tabular-nums}b{letter-spacing:-.4px;font-size:18px}
+#dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#e5a960;margin-right:8px}
+.live #dot{background:#75e2ba}body.hide{cursor:none}.hide nav{opacity:0;pointer-events:none}
+</style></head><body>
+<video id="v" autoplay muted playsinline disablepictureinpicture></video>
+<nav><b><span id="dot"></span>RoomCast</b><span id="state">Connecting video…</span><button id="full">Full screen</button></nav>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), video=el('v'), full=el('full');
+const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+let hide, pc;
+function show(){
+  document.body.classList.remove('hide');clearTimeout(hide);
+  if(pc?.connectionState==='connected')hide=setTimeout(()=>document.body.classList.add('hide'),3000);
+}
+for(const event of ['pointermove','pointerdown','keydown','focusin'])document.addEventListener(event,show);
+full.onclick=async()=>{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()};
+document.onfullscreenchange=()=>{full.textContent=document.fullscreenElement?'Exit full screen':'Full screen';show()};
+async function picture(){
+  for(;;){
+    try{
+      pc=new RTCPeerConnection({iceServers:[]});
+      pc.ontrack=({receiver,track})=>{
+        if(track.kind!=='video')return;
+        try{if('jitterBufferTarget' in receiver)receiver.jitterBufferTarget=0;if('playoutDelayHint' in receiver)receiver.playoutDelayHint=0}catch{}
+        video.muted=true;video.srcObject=new MediaStream([track]);video.play().catch(()=>{});
+      };
+      pc.addTransceiver('video',{direction:'recvonly'});
+      await pc.setLocalDescription(await pc.createOffer());
+      for(let i=0;i<24&&pc.iceGatheringState!=='complete';i++)await sleep(25);
+      const response=await fetch('/video',{method:'POST',headers:{'Content-Type':'application/sdp'},body:pc.localDescription.sdp,signal:AbortSignal.timeout(9000)});
+      if(!response.ok)throw Error('Video waiting');
+      await pc.setRemoteDescription({type:'answer',sdp:await response.text()});
+      for(let i=0;i<16&&pc.connectionState!=='connected';i++)await sleep(500);
+      while(pc.connectionState==='connected')await sleep(600);
+    }catch(e){console.debug(e.message)}
+    pc?.close();await sleep(800);
+  }
+}
+setInterval(()=>{
+  const ok=pc?.connectionState==='connected'&&video.videoWidth>0, wasLive=document.body.classList.contains('live');
+  document.body.classList.toggle('live',ok);
+  if(!ok||!wasLive)show();
+  el('state').textContent=ok?'Video only · Audio via SonoBus':'Connecting video…';
+},800);
+window.addEventListener('pagehide',()=>pc?.close());
+picture();
+</script></body></html>

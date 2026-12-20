@@ -1,0 +1,7 @@
+#!/bin/sh
+base="$HOME/.local/share/roomcast"
+sleep 3
+"$base/position"
+/usr/bin/python3 "$base/aux.py" mix
+sleep 3
+"$base/position"

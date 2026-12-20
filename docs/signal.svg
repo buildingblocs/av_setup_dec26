@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="498" viewBox="0 0 1040 498" role="img" aria-labelledby="t d">
+<title id="t">Three-room signal flow</title>
+<desc id="d">The presenter's laptop reaches the Dell through a USB capture card. OBS feeds a front projector and MediaMTX for two muted video receivers. The mic and HDMI sound feed the room mix, front AUX and two SonoBus receivers. OBS separately records the program with both sound sources.</desc>
+<defs>
+ <marker id="v" markerWidth="8" markerHeight="8" refX="6.7" refY="4" orient="auto"><path fill="#2269a2" d="M0 0L8 4L0 8Z"/></marker>
+ <marker id="a" markerWidth="8" markerHeight="8" refX="6.7" refY="4" orient="auto"><path fill="#087363" d="M0 0L8 4L0 8Z"/></marker>
+ <style>
+ text{font-family:Arial,'Liberation Sans',sans-serif;fill:#142f49}
+ .k{font-weight:bold;letter-spacing:2px;font-size:20px;fill:#44617b}
+ .n{font-size:24px;font-weight:bold}
+ .s{font-size:21px;fill:#344f65}
+ .vid path{stroke:#2269a2;stroke-width:3;fill:none;marker-end:url(#v)}
+ .aud path{stroke:#087363;stroke-width:3;fill:none;marker-end:url(#a)}
+ </style>
+</defs>
+<rect width="1040" height="498" fill="#fff"/>
+<text x="2" y="28" class="k">INPUTS</text><text x="294" y="28" class="k">FRONT COMPUTER</text><text x="718" y="28" class="k">ROOM OUTPUTS</text>
+<g fill="#eaf3fb" stroke="#bdd5e9" stroke-width="1.6">
+<rect x="2" y="95" width="236" height="108" rx="9"/><rect x="294" y="95" width="326" height="108" rx="9"/>
+<rect x="718" y="49" width="320" height="82" rx="9"/><rect x="718" y="149" width="320" height="82" rx="9"/>
+</g>
+<g fill="#e7f5f0" stroke="#afdbcd" stroke-width="1.6">
+<rect x="2" y="285" width="236" height="108" rx="9"/><rect x="294" y="285" width="326" height="108" rx="9"/>
+<rect x="718" y="259" width="320" height="82" rx="9"/><rect x="718" y="359" width="320" height="82" rx="9"/>
+</g>
+<g class="vid"><path d="M238 148H290"/><path d="M620 128H661V90H713"/><path d="M620 169H661V190H713"/></g>
+<g class="aud"><path d="M238 338H290"/><path d="M620 318H661V300H713"/><path d="M620 359H661V400H713"/><path d="M458 203V280"/></g>
+<text x="476" y="251" class="s">HDMI sound</text>
+<text x="20" y="126" class="n">Presenter laptop</text><text x="20" y="157" class="s">HDMI capture card</text><text x="20" y="184" class="s">USB 3 to Dell</text>
+<text x="312" y="126" class="n">OBS program</text><text x="312" y="157" class="s">Local display cable</text><text x="312" y="184" class="s">MediaMTX over the LAN</text>
+<text x="736" y="82" class="n">Front projector</text><text x="736" y="112" class="s">OBS fullscreen</text>
+<text x="736" y="182" class="n">Middle + Back video</text><text x="736" y="212" class="s">Muted browser at each PC</text>
+<text x="20" y="316" class="n">Presenter mic</text><text x="20" y="347" class="s">Receiver to USB</text><text x="20" y="374" class="s">audio adapter</text>
+<text x="312" y="316" class="n">Room mix</text><text x="312" y="347" class="s">Direct mic + HDMI sound</text><text x="312" y="374" class="s">One feed per speaker zone</text>
+<text x="736" y="292" class="n">Front PA</text><text x="736" y="322" class="s">Dell 3.5 mm to room input</text>
+<text x="736" y="392" class="n">Middle + Back audio</text><text x="736" y="422" class="s">SonoBus to each room PA</text>
+<path d="M2 459H1038" stroke="#b8c9da" stroke-width="2"/>
+<text x="2" y="489" class="s"><tspan font-weight="bold">Local recording</tspan><tspan>   OBS saves the picture, USB mic and HDMI sound together on the front computer.</tspan></text>
+</svg>

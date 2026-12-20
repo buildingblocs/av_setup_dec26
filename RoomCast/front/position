@@ -1,0 +1,5 @@
+#!/bin/sh
+n=$(qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.loadScript "$HOME/.local/share/roomcast/position.js" roomcast-position)
+qdbus6 org.kde.KWin "/Scripting/Script$n" org.kde.kwin.Script.run
+sleep 0.3
+qdbus6 org.kde.KWin /Scripting org.kde.kwin.Scripting.unloadScript roomcast-position > /dev/null

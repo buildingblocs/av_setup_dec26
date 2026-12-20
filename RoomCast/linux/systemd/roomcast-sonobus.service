@@ -1,0 +1,15 @@
+[Unit]
+Description=RoomCast stereo mix to SonoBus
+After=roomcast.service roomcast-front.service
+PartOf=roomcast.service roomcast-obs.service
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+WorkingDirectory=%h/.local/share/roomcast
+ExecStart=/usr/bin/python3 -u %h/.local/share/roomcast/sonobus_sender.py
+KillMode=mixed
+TimeoutStopSec=5
+UMask=0077
+Restart=on-failure
+RestartSec=2

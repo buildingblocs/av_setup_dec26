@@ -1,0 +1,15 @@
+[Desktop Entry]
+Name=RoomCast
+GenericName=AV relay control
+Comment=Run the OBS show and the LAN relay for the three rooms
+Type=Application
+Exec=@HOME@/.local/bin/roomcast panel
+Icon=video-display
+Terminal=false
+Categories=AudioVideo;Video;
+Keywords=MediaMTX;stream;projector;roomcast;LAN;
+Actions=Live;
+
+[Desktop Action Live]
+Name=Launch OBS and go live
+Exec=@HOME@/.local/bin/roomcast live
