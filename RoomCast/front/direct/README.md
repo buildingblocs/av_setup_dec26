@@ -1,29 +1,27 @@
 # Direct mic route
 
-We added this route on 17 December 2026 to fix echo near the presenter. The steps to start it are in [RoomCast/README.md](../../README.md#direct-mic).
+OBS's audio monitoring delayed the mic by about 168 ms on its way to the front PA, and the presenter heard it as an echo. On 17 December we started sending the mic around OBS monitoring instead. OBS still records it as before. The operator at the front confirmed clear speech right after the switch at 14:02:56. To start the route, follow [RoomCast/README.md](../../README.md#direct-mic).
 
-After the switch at 14:02:56 Singapore time, the operator confirmed clear speech at Front. The Dell headphone jack stays at 35% and the RoomCast_AUX playback trim at 82%. Do not enable a second mic monitor on the Dell or in a receiver browser.
+## How it's wired
 
-## Routing
+PipeWire taps the mic from OBS's USB input and feeds it to RoomCastDirect, a small JACK program that trims the level, compresses speech, applies whichever voice effect is selected and limits peaks. It follows the OBS mute button and fader (up to unity), so the operator still controls the mic from OBS. It goes quiet if OBS stops getting audio from the mic, or if the route script stops checking in. Laptop (HDMI) audio still goes through OBS as normal.
 
-OBS still records the USB mic and HDMI audio. For the room feed, the mic branches off the PipeWire tap on OBS's mono USB input into RoomCastDirect, which applies the matched input trim, speech compression, the current RoomCast voice preset and a peak limiter. The processor follows the OBS mic mute, the mic fader up to unity, and the hardware mic signal. HDMI playback stays on the original OBS route.
+The combined mix feeds both the front PA and SonoBus. The Dell's headphone jack sits at 35%, with an 82% trim on RoomCast_AUX. OBS's own, delayed mic monitor is parked on `roomcast_pause`, a sink with nothing connected to it. Keep it that way, and don't turn on a second mic monitor on the Dell or in a receiver browser.
 
-The shared stereo mix feeds the Front AUX and SonoBus. Only the delayed OBS mic playback goes to the isolated `roomcast_pause` sink, and that sink must stay disconnected from speakers.
+With the route running, the mic and the PA feed line up within one 256-sample block (5.3 ms at 48 kHz). The Dell's audio drivers add about 57 ms on top of that, and the PA and the air add more; see the [timing check](../../../docs/timing-check.md). Switching over didn't interrupt the recording.
 
-Before the change, the Dell's mic-to-AUX software delay measured about 168 ms; afterwards input and monitor aligned within one processing block (256 frames at 48 kHz). Neither figure includes device latency, PA processing, remote buffers or acoustic travel. The MP4's audio timestamps stayed continuous across the change. On the event LAN, the latest preflight report was at `http://192.168.10.19:8891/check`.
+## Running it
 
-## Session behaviour
+The service belongs to the OBS session it was started in and won't come back by itself after OBS restarts. Start it once the USB mic, HDMI audio, both OBS monitors, the mute watcher and SonoBus are all up. Keep the mic switch off and the PA low while it patches, and leave the mic unmuted in OBS.
 
-The service follows the running OBS session and does not restart by itself when OBS relaunches. Before starting it, wait for the USB mic, HDMI audio, both OBS monitors, the mute watcher and SonoBus. Keep the physical mic switch off and the PA low while patching, and leave the USB mic channel unmuted in OBS.
-
-To go back to standard OBS monitoring, stop the unit. The PA feed changes briefly, but OBS recording and streaming are unaffected.
+To go back to plain OBS monitoring, stop it. The PA feed switches over straight away, and recording and streaming carry on.
 
 ```sh
 systemctl --user stop roomcast-direct.service
 ```
 
-On stop, the service disconnects its ports before moving the OBS return back, and a cleanup hook runs on exit. After an abnormal stop, inspect the graph with `pw-link -l`. Run `python3 -B route.py restore` only if the direct processor has exited and stale state remains. Never copy `live` or `monitor.json` into a future session: they hold runtime IDs.
+When it stops, it disconnects its own ports, hands the monitor back to OBS and runs a cleanup hook. If it crashed instead, look at the audio graph with `pw-link -l`. Run `python3 -B route.py restore` only if the processor is gone but its connections are still there. Don't carry `live` or `monitor.json` over to another session, because the IDs in them only mean something in the session that wrote them.
 
 ## Self-test
 
-`(source ./environment && ./direct test)` runs the processor on in-memory audio without opening a JACK client and prints one PASS line. The environment file points the loader at the PipeWire JACK library in the RoomCast SonoBus directory. The processor builds from the same [voice code](../voice/) as the OBS filter.
+`(source ./environment && ./direct test)` runs the processor on generated audio in memory and prints a single PASS line. It never connects to JACK, but it still loads the PipeWire JACK library from the RoomCast SonoBus folder, which `environment` points to. The processor is built from the same [voice code](../voice/) as the OBS filter.

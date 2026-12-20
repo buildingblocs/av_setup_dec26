@@ -1,27 +1,25 @@
 # RoomCast
 
-RoomCast ran the AV for Dec Conf, 15–17 December 2026. The venue's partitions opened three rooms into one another, and each room kept its own projector and PA. Every seat had to see the presenter's slides and hear the mic.
+RoomCast is the AV setup we built for Dec Conf (15–17 December 2026). The venue opened the partitions between three rooms, but each room kept its own projector and PA, so one presenter's slides and voice had to reach all three.
 
 ![Signal flow](docs/signal.svg)
 
-The presenter's laptop and the wireless mic went into the Front Linux laptop, a Dell. Laptop HDMI ran through a USB capture card into OBS, which drove the Front projector and streamed through MediaMTX (WebRTC) to a muted browser on the Middle Mac and the Back Windows PC. The mic and the laptop's HDMI sound left the Dell's headphone jack for the Front PA, and SonoBus carried the same mix to the Middle and Back PAs. OBS recorded the picture, mic and HDMI sound on the Dell.
+Everything runs through a Dell laptop in the front room. The presenter's HDMI comes in through a USB capture card and the wireless mic through a USB audio adapter. OBS puts the slides on the front projector and streams them over the LAN, through MediaMTX, to a browser in each of the other two rooms. Sound takes its own route. The Dell plays the mic and laptop audio out of its headphone jack into the front PA, and SonoBus sends the same mix to the PAs in the middle and back rooms. OBS records the picture and sound on the Dell.
 
-Each room was 11 m long, which sound crosses in about 32 ms (at 343 m/s), so a neighbouring room's PA could lag by about that much before listeners heard it as an echo. We set the SonoBus jitter buffer to 25 ms on Middle and 50 ms on Back, inside the roughly 32 ms and 64 ms that sound from the Front takes to reach each room.
+Each room is about 11 m long. At 343 m/s, sound from the front PA takes around 32 ms to reach the middle room and 64 ms to reach the back. If a room's own PA plays within that window, people hear one voice instead of an echo. We set the SonoBus jitter buffer to 25 ms in the middle room and 50 ms in the back.
 
-The code is set up for that venue, so expect to change addresses, device IDs and audio outputs before reusing it. [RoomCast/README.md](RoomCast/README.md) covers setup, and [docs/timing-check.md](docs/timing-check.md) has the measured timings.
+The code is written for that venue, so to use it anywhere else you'll need to change the IP addresses, device names and audio outputs. Setup is in [RoomCast/README.md](RoomCast/README.md).
 
-## At the event
+## How it went
 
-Each computer was wired to a mesh node, and the nodes linked wirelessly. In a two-minute check on 17 December, both receivers stayed connected and the server discarded no video frames. We didn't measure playback delay at the seats.
-
-The seven recordings add up to about 14 h 37 min, counting the corrected morning take once.
+Every computer was cabled to a mesh Wi-Fi node, and the nodes linked to each other wirelessly. We recorded seven sessions, about 14 h 37 min in all. The [timing check](docs/timing-check.md) has the network, audio and video readings from the last day.
 
 ## Repository layout
 
 | Path | Contents |
 |---|---|
-| [RoomCast/front](RoomCast/front/) | Desktop panel, web controller, receiver page, title slides, direct mic route, voice presets and OBS helpers for the Dell |
+| [RoomCast/front](RoomCast/front/) | Everything that runs on the Dell: desktop panel, web controller, receiver page, title slides, direct mic route, voice effects and OBS helpers |
 | [RoomCast/obs](RoomCast/obs/) | OBS profile and scene collection |
 | [RoomCast/linux](RoomCast/linux/) | Launcher, desktop entry and systemd user services |
-| [RoomCast/tests](RoomCast/tests/) | Simulated controller, browser, audio and reconnection tests |
+| [RoomCast/tests](RoomCast/tests/) | Tests that run against simulated hardware |
 | [docs](docs/) | Signal diagram and the 17 December timing check |

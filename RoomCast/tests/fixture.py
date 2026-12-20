@@ -1,4 +1,4 @@
-"""Private, disposable RoomCast runtime. No access to the real mixer or relay."""
+"""A throwaway RoomCast runtime for the tests. It never touches the real mixer or relay."""
 import json, pathlib, sys, os, tempfile, threading, time, fcntl, struct, ipaddress
 from unittest import mock
 from http.server import ThreadingHTTPServer

@@ -1,4 +1,4 @@
-# Build into the checkout only. Nothing is installed or started on the venue LAN.
+# Everything builds inside the checkout. Nothing is installed or started.
 PYTHON ?= /usr/bin/python3
 R := RoomCast
 V := $(R)/front/voice
@@ -23,7 +23,7 @@ plugins: preview
 direct:
 	bash $(R)/front/direct/build.sh
 
-# Simulated controls only. No OBS, live mic, relay or remote room is needed.
+# Runs against simulated controls, so it needs no OBS, mic, relay or receivers.
 check: preview
 	@set -e; for t in first_start labels check_status controls test_replug test_lua levels; do \
 		$(PYTHON) "$(R)/tests/$$t.py"; \

@@ -1,5 +1,5 @@
--- Respond to one-shot events from this RoomCast session only. No keyboard
--- shortcuts, speaker tests, scene changes, or remote controls.
+-- Handles one-off requests from this RoomCast session, such as reopening the
+-- capture card after it's been unplugged. It adds no hotkeys and never changes scenes.
 local obs = obslua
 local path = (os.getenv("XDG_RUNTIME_DIR") or "") .. "/app/com.obsproject.Studio/roomcast-connect"
 local last = ""

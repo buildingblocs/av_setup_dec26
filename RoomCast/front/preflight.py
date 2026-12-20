@@ -1,4 +1,4 @@
-"""Read-only check of the running show. Never captures, plays or changes audio. Writes the report shown on /check."""
+"""Check the running show without touching any audio, and write the report shown on /check."""
 import json, os, sys, time, shutil, tempfile
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor

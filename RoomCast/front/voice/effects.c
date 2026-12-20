@@ -1,5 +1,5 @@
-/* In-place mono or stereo processing. The dry path always retains the original
- * timestamp and samples. No allocation, locking, or I/O on the audio thread. */
+/* Processes mono or stereo audio in place. The dry path keeps the original
+ * samples and timestamp, and nothing on the audio thread allocates, locks or does I/O. */
 #include "effects.h"
 #include <math.h>
 #include <stdlib.h>

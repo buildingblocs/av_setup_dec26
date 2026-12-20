@@ -1,4 +1,4 @@
-"""Exercise both service startup orders with a disposable HOME and no LAN."""
+"""Start the services in both orders, with a throwaway HOME and no LAN."""
 import os
 from pathlib import Path
 import subprocess

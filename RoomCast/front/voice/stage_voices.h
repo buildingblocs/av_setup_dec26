@@ -1,9 +1,9 @@
 #pragma once
 #include "formant.h"
 
-/* A centered mic stays centered. Only the control envelopes are shared.
- * The announcer works directly on the input. All other characters use
- * the existing pitch buffer. No feedback, reverb, or generated background. */
+/* Both channels share only the control envelopes, so a centered mic stays
+ * centered. The announcer works on the input directly; the other characters
+ * reuse the pitch buffer. None of them add feedback, reverb or background sound. */
 struct stage_state {
     struct formant body[2], voice[2], upper[2], sheen[2];
     float envelope, slow, pre[2];
