@@ -12,7 +12,9 @@ The code is written for that venue, so to use it anywhere else you'll need to ch
 
 ## How it went
 
-Every computer was cabled to a mesh Wi-Fi node, and the nodes linked to each other wirelessly. We recorded seven sessions, about 14 h 37 min in all. The [timing check](docs/timing-check.md) has the network, audio and video readings from the last day.
+To keep latency down we brought our own network, a Linksys MX4200 mesh with three nodes. That's where the 192.168.10.x addresses come from. Every computer was cabled to a node, and the nodes linked to each other wirelessly. The venue has a router in each room, and those might have worked too, but we didn't have time to try them.
+
+We recorded seven sessions, about 14 h 37 min in all. The [timing check](docs/timing-check.md) has the network, audio and video readings from the last day.
 
 ## Repository layout
 

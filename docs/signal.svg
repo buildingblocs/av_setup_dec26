@@ -1,39 +1,85 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="498" viewBox="0 0 1040 498" role="img" aria-labelledby="t d">
-<title id="t">Three-room signal flow</title>
-<desc id="d">The presenter's laptop reaches the Dell through a USB capture card. OBS feeds a front projector and MediaMTX for two muted video receivers. The mic and HDMI sound feed the room mix, front AUX and two SonoBus receivers. OBS separately records the program with both sound sources.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="516" viewBox="0 0 1100 516" role="img" aria-labelledby="t d">
+<title id="t">RoomCast signal flow</title>
+<desc id="d">Three 11 m rooms side by side, front, middle and back, with the partitions between them open. In the front room, the presenter laptop's picture and sound go through a capture card into the Dell, and the wireless mic goes in through a USB adapter. The Dell runs OBS, MediaMTX and SonoBus, drives the front projector, feeds the front PA from its 3.5 mm jack, and records. The middle room's Mac and the back room's Windows PC each show the video in a browser and play the sound through SonoBus into their room's projector and PA, with jitter buffers of 25 ms and 50 ms. Every computer is cabled to our own three-node Linksys MX4200 mesh on 192.168.10.0/24.</desc>
 <defs>
- <marker id="v" markerWidth="8" markerHeight="8" refX="6.7" refY="4" orient="auto"><path fill="#2269a2" d="M0 0L8 4L0 8Z"/></marker>
- <marker id="a" markerWidth="8" markerHeight="8" refX="6.7" refY="4" orient="auto"><path fill="#087363" d="M0 0L8 4L0 8Z"/></marker>
+ <marker id="pic" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#1d4f91"/></marker>
+ <marker id="snd" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#b4471a"/></marker>
  <style>
- text{font-family:Arial,'Liberation Sans',sans-serif;fill:#142f49}
- .k{font-weight:bold;letter-spacing:2px;font-size:20px;fill:#44617b}
- .n{font-size:24px;font-weight:bold}
- .s{font-size:21px;fill:#344f65}
- .vid path{stroke:#2269a2;stroke-width:3;fill:none;marker-end:url(#v)}
- .aud path{stroke:#087363;stroke-width:3;fill:none;marker-end:url(#a)}
+  text{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;fill:#222}
+  .room{font-size:18px;font-weight:600}
+  .box{fill:#fff;stroke:#333;stroke-width:1.5}
+  .name{font-size:15px;font-weight:600}
+  .note{font-size:14px;fill:#444}
+  .tag{font-size:12px;fill:#555}
+  .dim{font-size:13px;fill:#666}
+  .pic{stroke:#1d4f91;stroke-width:2;fill:none;marker-end:url(#pic)}
+  .snd{stroke:#b4471a;stroke-width:2;fill:none;marker-end:url(#snd)}
+  .cable{stroke:#999;stroke-width:2;fill:none}
  </style>
 </defs>
-<rect width="1040" height="498" fill="#fff"/>
-<text x="2" y="28" class="k">INPUTS</text><text x="294" y="28" class="k">FRONT COMPUTER</text><text x="718" y="28" class="k">ROOM OUTPUTS</text>
-<g fill="#eaf3fb" stroke="#bdd5e9" stroke-width="1.6">
-<rect x="2" y="95" width="236" height="108" rx="9"/><rect x="294" y="95" width="326" height="108" rx="9"/>
-<rect x="718" y="49" width="320" height="82" rx="9"/><rect x="718" y="149" width="320" height="82" rx="9"/>
+<rect width="1100" height="516" fill="#fff"/>
+
+<!-- room lengths -->
+<g stroke="#999" stroke-width="1" fill="none">
+ <path d="M20 42H376M20 37V47M376 37V47"/>
+ <path d="M384 42H736M384 37V47M736 37V47"/>
+ <path d="M744 42H1080M744 37V47M1080 37V47"/>
 </g>
-<g fill="#e7f5f0" stroke="#afdbcd" stroke-width="1.6">
-<rect x="2" y="285" width="236" height="108" rx="9"/><rect x="294" y="285" width="326" height="108" rx="9"/>
-<rect x="718" y="259" width="320" height="82" rx="9"/><rect x="718" y="359" width="320" height="82" rx="9"/>
-</g>
-<g class="vid"><path d="M238 148H290"/><path d="M620 128H661V90H713"/><path d="M620 169H661V190H713"/></g>
-<g class="aud"><path d="M238 338H290"/><path d="M620 318H661V300H713"/><path d="M620 359H661V400H713"/><path d="M458 203V280"/></g>
-<text x="476" y="251" class="s">HDMI sound</text>
-<text x="20" y="126" class="n">Presenter laptop</text><text x="20" y="157" class="s">HDMI capture card</text><text x="20" y="184" class="s">USB 3 to Dell</text>
-<text x="312" y="126" class="n">OBS program</text><text x="312" y="157" class="s">Local display cable</text><text x="312" y="184" class="s">MediaMTX over the LAN</text>
-<text x="736" y="82" class="n">Front projector</text><text x="736" y="112" class="s">OBS fullscreen</text>
-<text x="736" y="182" class="n">Middle + Back video</text><text x="736" y="212" class="s">Muted browser at each PC</text>
-<text x="20" y="316" class="n">Presenter mic</text><text x="20" y="347" class="s">Receiver to USB</text><text x="20" y="374" class="s">audio adapter</text>
-<text x="312" y="316" class="n">Room mix</text><text x="312" y="347" class="s">Direct mic + HDMI sound</text><text x="312" y="374" class="s">One feed per speaker zone</text>
-<text x="736" y="292" class="n">Front PA</text><text x="736" y="322" class="s">Dell 3.5 mm to room input</text>
-<text x="736" y="392" class="n">Middle + Back audio</text><text x="736" y="422" class="s">SonoBus to each room PA</text>
-<path d="M2 459H1038" stroke="#b8c9da" stroke-width="2"/>
-<text x="2" y="489" class="s"><tspan font-weight="bold">Local recording</tspan><tspan>   OBS saves the picture, USB mic and HDMI sound together on the front computer.</tspan></text>
+<text x="198" y="32" class="dim" text-anchor="middle">11 m</text>
+<text x="560" y="32" class="dim" text-anchor="middle">11 m</text>
+<text x="912" y="32" class="dim" text-anchor="middle">11 m</text>
+
+<!-- rooms; the dashed lines are the open partitions -->
+<path d="M380 60H20V412H380M740 60H1080V412H740M380 60H740M380 412H740" stroke="#bbb" stroke-width="2" fill="none"/>
+<path d="M380 60V412M740 60V412" stroke="#bbb" stroke-width="2" stroke-dasharray="8 6" fill="none"/>
+<text x="36" y="88" class="room">Front</text>
+<text x="396" y="88" class="room">Middle</text>
+<text x="756" y="88" class="room">Back</text>
+
+<!-- front room -->
+<rect x="36" y="106" width="150" height="42" rx="4" class="box"/><text x="50" y="132" class="name">Presenter laptop</text>
+<rect x="36" y="186" width="150" height="42" rx="4" class="box"/><text x="50" y="212" class="name">Capture card</text>
+<rect x="36" y="260" width="150" height="42" rx="4" class="box"/><text x="50" y="286" class="name">Wireless mic</text>
+<rect x="236" y="106" width="124" height="42" rx="4" class="box"/><text x="250" y="132" class="name">Projector</text>
+<rect x="236" y="186" width="124" height="116" rx="4" class="box"/>
+<text x="250" y="211" class="name">Dell</text>
+<text x="250" y="236" class="note">OBS, recording</text>
+<text x="250" y="258" class="note">MediaMTX</text>
+<text x="250" y="280" class="note">SonoBus</text>
+<rect x="236" y="342" width="88" height="42" rx="4" class="box"/><text x="250" y="368" class="name">PA</text>
+<path d="M103 148V184" class="pic"/><path d="M119 148V184" class="snd"/><text x="126" y="171" class="tag">HDMI</text>
+<path d="M186 199H234" class="pic"/><path d="M186 215H234" class="snd"/><text x="190" y="190" class="tag">USB 3</text>
+<path d="M186 281H234" class="snd"/><text x="194" y="274" class="tag">USB</text>
+<path d="M280 186V150" class="pic"/>
+<path d="M280 302V340" class="snd"/><text x="287" y="327" class="tag">3.5 mm</text>
+
+<!-- middle room -->
+<rect x="436" y="106" width="170" height="42" rx="4" class="box"/><text x="450" y="132" class="name">Projector</text>
+<rect x="436" y="186" width="170" height="116" rx="4" class="box"/>
+<text x="450" y="211" class="name">Mac</text>
+<text x="450" y="236" class="note">Video in a browser</text>
+<text x="450" y="258" class="note">Sound in SonoBus</text>
+<text x="450" y="280" class="note">Jitter buffer 25 ms</text>
+<rect x="436" y="342" width="120" height="42" rx="4" class="box"/><text x="450" y="368" class="name">PA</text>
+<path d="M480 186V150" class="pic"/>
+<path d="M480 302V340" class="snd"/>
+
+<!-- back room -->
+<rect x="796" y="106" width="170" height="42" rx="4" class="box"/><text x="810" y="132" class="name">Projector</text>
+<rect x="796" y="186" width="170" height="116" rx="4" class="box"/>
+<text x="810" y="211" class="name">Windows PC</text>
+<text x="810" y="236" class="note">Video in a browser</text>
+<text x="810" y="258" class="note">Sound in SonoBus</text>
+<text x="810" y="280" class="note">Jitter buffer 50 ms</text>
+<rect x="796" y="342" width="120" height="42" rx="4" class="box"/><text x="810" y="368" class="name">PA</text>
+<path d="M840 186V150" class="pic"/>
+<path d="M840 302V340" class="snd"/>
+
+<!-- network -->
+<path d="M346 302V442M592 302V442M952 302V442" class="cable"/>
+<text x="353" y="430" class="tag">LAN</text><text x="599" y="430" class="tag">LAN</text><text x="959" y="430" class="tag">LAN</text>
+<rect x="20" y="442" width="1060" height="58" rx="6" fill="#f4f4f4" stroke="#bbb" stroke-width="1.5"/>
+<text x="36" y="476" class="note">Our own network: three Linksys MX4200 mesh nodes on 192.168.10.0/24, with every computer cabled in</text>
+<path d="M866 471H896" stroke="#1d4f91" stroke-width="2"/><text x="904" y="476" class="tag">picture</text>
+<path d="M972 471H1002" stroke="#b4471a" stroke-width="2"/><text x="1010" y="476" class="tag">sound</text>
 </svg>
